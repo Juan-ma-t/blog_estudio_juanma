@@ -3,6 +3,7 @@ layout: ../../layouts/PostLayout.astro
 title: "Análisis de Circuitos 1: Carga y Corriente"
 description: Apuntes de Ingeniería Electromecánica basados en Sadiku, con fórmulas en LaTeX y ejemplos en Python.
 date: "2026-12-19"
+category : "electrica"
 ---
 <!-- entrada habla sobre lo que he estado estudiando en este caso sobre  -->
 

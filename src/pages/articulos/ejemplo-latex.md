@@ -3,6 +3,7 @@ layout: ../../layouts/PostLayout.astro
 title: Ejemplo de fórmulas en LaTeX
 description: Guía rápida para escribir ecuaciones matemáticas en línea y en bloque usando KaTeX.
 date: "2026-12-19"
+category: "Guías"
 ---
 
 En este blog puedes escribir fórmulas matemáticas directamente en Markdown usando sintaxis de LaTeX.

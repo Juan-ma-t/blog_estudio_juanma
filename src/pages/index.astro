@@ -9,6 +9,7 @@ const postModules = import.meta.glob('./articulos/*.md', { eager: true }) as Rec
 			title: string;
 			description?: string;
 			date?: string;
+			category?: string;
 		};
 	}
 >;
@@ -18,6 +19,10 @@ const posts = Object.values(postModules).sort((a, b) => {
 	const dateB = b.frontmatter.date ?? '';
 	return dateB.localeCompare(dateA);
 });
+
+const categories = Array.from(
+	new Set(posts.map((p) => p.frontmatter.category).filter(Boolean) as string[])
+).sort();
 ---
 
 <Layout title="Blog de Estudio — Juanma">
@@ -26,6 +31,15 @@ const posts = Object.values(postModules).sort((a, b) => {
 		<p>Apuntes, ejercicios y artículos con soporte para fórmulas en LaTeX.</p>
 	</section>
 
+	{categories.length > 0 && (
+		<div class="filters" role="group" aria-label="Filtrar por categoría">
+			<button class="filter-btn active" data-category="all">Todas</button>
+			{categories.map((cat) => (
+				<button class="filter-btn" data-category={cat}>{cat}</button>
+			))}
+		</div>
+	)}
+
 	<section class="posts">
 		<h2>Artículos recientes</h2>
 		{posts.length === 0 ? (
@@ -33,12 +47,15 @@ const posts = Object.values(postModules).sort((a, b) => {
 		) : (
 			<ul class="post-list">
 				{posts.map((post) => (
-					<li class="post-card">
+					<li class="post-card" data-category={post.frontmatter.category ?? ''}>
 						<a href={post.url}>
 							<div class="post-meta">
 								<h3>{post.frontmatter.title}</h3>
 								{post.frontmatter.date && <time>{post.frontmatter.date}</time>}
 							</div>
+							{post.frontmatter.category && (
+								<span class="category-badge">{post.frontmatter.category}</span>
+							)}
 							{post.frontmatter.description && <p>{post.frontmatter.description}</p>}
 						</a>
 					</li>
@@ -48,9 +65,27 @@ const posts = Object.values(postModules).sort((a, b) => {
 	</section>
 </Layout>
 
+<script>
+	const buttons = document.querySelectorAll<HTMLButtonElement>('.filter-btn');
+	const cards = document.querySelectorAll<HTMLLIElement>('.post-card');
+
+	buttons.forEach((btn) => {
+		btn.addEventListener('click', () => {
+			const selected = btn.dataset.category;
+			buttons.forEach((b) => b.classList.remove('active'));
+			btn.classList.add('active');
+
+			cards.forEach((card) => {
+				const match = selected === 'all' || card.dataset.category === selected;
+				card.style.display = match ? '' : 'none';
+			});
+		});
+	});
+</script>
+
 <style>
 	.hero {
-		margin-bottom: 2.5rem;
+		margin-bottom: 1.75rem;
 	}
 
 	.hero h1 {
@@ -63,6 +98,36 @@ const posts = Object.values(postModules).sort((a, b) => {
 		margin: 0;
 		color: var(--muted);
 		font-size: 1.05rem;
+	}
+
+	.filters {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+		margin-bottom: 2rem;
+	}
+
+	.filter-btn {
+		background: var(--surface);
+		color: var(--muted);
+		border: 1px solid var(--border);
+		border-radius: 999px;
+		padding: 0.35rem 0.9rem;
+		font-size: 0.9rem;
+		font-weight: 500;
+		cursor: pointer;
+		transition: all 0.15s ease;
+	}
+
+	.filter-btn:hover {
+		border-color: var(--accent);
+		color: var(--accent);
+	}
+
+	.filter-btn.active {
+		background: var(--accent);
+		color: #ffffff;
+		border-color: var(--accent);
 	}
 
 	.posts h2 {
@@ -105,7 +170,7 @@ const posts = Object.values(postModules).sort((a, b) => {
 		align-items: baseline;
 		justify-content: space-between;
 		gap: 1rem;
-		margin-bottom: 0.35rem;
+		margin-bottom: 0.4rem;
 	}
 
 	.post-card h3 {
@@ -122,6 +187,18 @@ const posts = Object.values(postModules).sort((a, b) => {
 		font-size: 0.85rem;
 		color: var(--muted);
 		white-space: nowrap;
+	}
+
+	.category-badge {
+		display: inline-block;
+		background: #eff6ff;
+		color: var(--accent);
+		border: 1px solid #bfdbfe;
+		font-size: 0.78rem;
+		font-weight: 600;
+		padding: 0.1rem 0.55rem;
+		border-radius: 999px;
+		margin-bottom: 0.5rem;
 	}
 
 	.post-card p {
