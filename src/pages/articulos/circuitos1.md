@@ -14,10 +14,10 @@ antes de empezar ahi que aclarar que vamos ha tocar temas de fisica aplicada y v
 
 ---
 Vamos a comenzar definicnedo dos conceptos myuy importantes _Carga_ y _Corriente_, estas dos son practicamente los ladrillos o las variables de cualquier circuto bueno hace falta una que es la _Tencion_ pero la _Carga_ y la _Corriente_ esta sumamente asociadas, vamos a definir la _carga_ como la cantidad de _electrones_ que ahi en un sitio, la definicion formal del libro para la carga 
->Carga es una propiedad elÃ©ctrica de las partÃ­culas atÃ³micas de las que se compone la materia, medida en coulombs (C).
+>Carga es una propiedad eléctrica de las partículas atómicas de las que se compone la materia, medida en coulombs (C).
 
 y la definicion para la corriente seria 
->Corriente elÃ©ctrica es la velocidad de cambio de la carga respecto al tiempo, medida en amperes (A).
+>Corriente eléctrica es la velocidad de cambio de la carga respecto al tiempo, medida en amperes (A).
 
 Ahora como su defincion lo indica una carga se representa en coulombs, no voy a tocar el tema historico porque la verdad no lo he estuudia, esta unidad equivale a $1.6 \times 10^{-19}$
  electron eso queire decir que por cada electron ahi $1.6 \times 10^{-19}$, esto es muy importante porque la deficion de la corriente es la cvelocidad del cambio de la carga por esto podemos definiir matematicamente la relacion entre los dos 
@@ -55,7 +55,7 @@ $$
 $$
 
 #### Segundo ejemplo
-_La corriente que fluye a travÃ©s de un elemento es_
+_La corriente que fluye a través de un elemento es_
 $$
 i = \begin{cases} 
 2\text{ A}, & 0 < t < 1 \\ 
@@ -90,4 +90,4 @@ $$
 
 entonces  $6\frac{2}{3}$ es la respuesta a nuestro ejercicio 
 
-por el momento vamos a dejarlo aca porque tengo que terminal de hacer otras cuestiones, entonces maÃ±ana termino de escribir una proxima entrada en donde se explicare un ejercicio que se me dificulto bastante
+por el momento vamos a dejarlo aca porque tengo que terminal de hacer otras cuestiones, entonces mañana termino de escribir una proxima entrada en donde se explicare un ejercicio que se me dificulto bastante
