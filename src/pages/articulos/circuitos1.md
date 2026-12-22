@@ -1,4 +1,4 @@
-﻿---
+---
 layout: ../../layouts/PostLayout.astro
 title: "Análisis de Circuitos 1: Carga y Corriente"
 description: Apuntes de Ingeniería Electromecánica basados en Sadiku, con fórmulas en LaTeX y ejemplos en Python.
