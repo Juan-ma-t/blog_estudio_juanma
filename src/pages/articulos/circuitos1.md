@@ -3,7 +3,7 @@ layout: ../../layouts/PostLayout.astro
 title: "Análisis de Circuitos 1: Carga y Corriente"
 description: Apuntes de Ingeniería Electromecánica basados en Sadiku, con fórmulas en LaTeX y ejemplos en Python.
 date: "2026-12-19"
-category : "electrica"
+category: "Eléctrica"
 ---
 <!-- entrada habla sobre lo que he estado estudiando en este caso sobre  -->
 
@@ -46,12 +46,12 @@ def calculo_carga_electrones(electron= 0, proton=0):
     if proton > 0 or proton < 0: 
         return proton * (1.6e-19)
 particula = float(input('particula: '))
-print(calculo_carga_electrones(particula))
+print(calculo_carga_electrones(proton=particula))
 ```
 
 con ese codigo lo que hacemos es crear un funcion que puede recibir el numero de electrones o protones y calcula la carga total, en este caso nos da el valor de 
 $$
--3.2e-13C
+3.2 \times 10^{-13}\,\text{C}
 $$
 
 #### Segundo ejemplo

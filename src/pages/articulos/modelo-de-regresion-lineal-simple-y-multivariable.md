@@ -59,7 +59,7 @@ Ahora para poder entrenar nuestro modelo vamos a usar una libreria que se llama 
 ```python
 from sklearn.linear_model import LinearRegression
 from sklearn.model_selection import train_test_split
-from sklearn.metrics import mean_squared_error, root_mean_squared_error
+from sklearn.metrics import r2_score, root_mean_squared_error
 ```
 ahora les voy a presentar a nuestro pequeño modelo 
 
@@ -108,6 +108,8 @@ la idea de esto es que la linea azul toque la mayora de los puntos eso seria un 
 
 
 ```python
+import seaborn as sns
+
 x = data.drop(['Newspaper','Sales'],axis=1).values
 y = data['Sales'].values
 
