@@ -1,9 +1,9 @@
 ---
 layout: ../../layouts/PostLayout.astro
-title: "Análisis de Circuitos 2: Potencia y Energía"
-description: "Desarrollo paso a paso del ejercicio 1.13 de Sadiku sobre carga, corriente, potencia y energía."
-date: "2026-12-24"
-category: "Eléctrica"
+title: "Análisis de Circuitos 1: 2.Potencia y Energía"
+description: Desarrollo paso a paso del ejercicio 1.13 de Sadiku sobre carga, corriente, potencia y energía.
+date: 2026-12-24
+category: Eléctrica
 ---
 
 <!-- ejercicio que me costo entender. 
@@ -105,4 +105,3 @@ $$45,225 mJ$$
 Ya con esto es el resultado.
 
 Esto seria todo por hoy mañana hablaremos de las reducción de fuentes y la ley de ohm que son los temas que he estado estudiando
-*(Pendiente por completar en la próxima actualización.)*
